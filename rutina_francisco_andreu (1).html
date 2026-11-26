@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d1014">
+<title>Francisco Andreu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1014;--surface:#161a21;--raise:#1d222b;--ink:#eef1f6;--muted:#8a93a3;--line:#262c36;--accent:#5b8cff;--accent-ink:#0a1020;--radius:16px}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:44px 18px 72px}
+h1{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:800;font-size:clamp(56px,15vw,104px);line-height:.88;letter-spacing:-.01em;margin:0 0 26px;text-transform:uppercase}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:26px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:600;line-height:1.1}
+.stat span{font-size:12px;color:var(--muted)}
+button{font:inherit;cursor:pointer}
+.weeks{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.wk{position:relative;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:600;font-size:15px}
+.wk.active{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.wk.done::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.wk-info{margin:14px 2px 6px}
+.wk-info h3{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:800;line-height:1;margin:0 0 6px}
+.wk-info h3 span{color:var(--muted);font-weight:600;font-size:22px;margin-left:6px}
+.wk-info p{margin:0;font-size:14px;color:var(--ink)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;margin-top:10px}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 6px;text-align:center;color:var(--muted);transition:background .15s,color .15s}
+.tab small{display:block;font-size:11px;margin-bottom:2px}
+.tab b{font-size:13px;font-weight:600}
+.tab.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button:focus-visible,.set input:focus-visible,.notes:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.day-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:14px 2px}
+.day-head h2{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:800;line-height:1;margin:0 0 6px}
+.day-head p{font-size:13px;color:var(--muted);margin:0;max-width:44ch}
+.progress{text-align:right;white-space:nowrap;font-size:12px;color:var(--muted);line-height:1.3}
+.progress strong{font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:600;color:var(--ink)}
+.exercise{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:10px 0}
+.ex-name{font-weight:600;font-size:16px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:12px;color:var(--ink);background:var(--raise);padding:4px 9px;border-radius:7px}
+.tag em{font-style:normal;color:var(--muted)}
+.sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.set label{display:block;font-size:11px;color:var(--muted);margin:0 0 5px 2px}
+.set input{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px 8px;font:inherit;font-size:16px;font-weight:600;text-align:center;background:var(--bg);color:var(--ink)}
+.set input.filled{border-color:var(--accent);background:#5b8cff14}
+.set input::placeholder{color:#556074}
+.notes{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:13px;resize:vertical;min-height:40px;background:var(--bg);color:var(--ink)}
+.notes::placeholder{color:#4a5260}
+.secondary{background:transparent;border:1px solid var(--line);border-radius:10px;padding:9px 13px;color:var(--ink);font-size:13px;margin:0 2px 4px}
+.primary{display:block;width:100%;background:var(--accent);border:0;border-radius:12px;padding:15px;color:var(--accent-ink);font-size:15px;font-weight:600;margin-top:20px}
+@media(max-width:560px){.wrap{padding:30px 12px 56px}.exercise{padding:14px}.sets{gap:6px}.tab b{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Francisco<br>Andreu</h1>
+  <section class="summary">
+    <div class="stat"><strong>4 días</strong><span>por semana</span></div>
+    <div class="stat"><strong>8 semanas</strong><span>bloque inicial</span></div>
+    <div class="stat"><strong>RIR 1–3</strong><span>esfuerzo habitual</span></div>
+  </section>
+  <nav class="weeks" id="weeks" aria-label="Semanas"></nav>
+  <div class="wk-info" id="info"></div>
+  <nav class="tabs" id="tabs" aria-label="Días de entrenamiento"></nav>
+  <main id="content"></main>
+</div>
+<script>
+const days=[
+ {id:"torsoA",short:"Torso A",label:"Lunes",title:"Torso A",focus:"Fuerza · Pecho, espalda, hombros y brazos",ex:[
+  ["Press banca",4,"5–6",2],["Dominadas lastradas",3,"6–8",2],["Press inclinado con mancuernas",3,"8–10",2],["Remo con pecho apoyado",3,"8–10",2],["Elevaciones laterales",3,"12–15","1–2"],["Curl predicador",3,"8–12","1–2"],["Extensión de tríceps en polea",3,"10–12","1–2"]]},
+ {id:"piernas",short:"Piernas",label:"Martes",title:"Piernas",focus:"Hipertrofia · Cuádriceps, isquios, glúteos y gemelos",ex:[
+  ["Hack squat o sentadilla guiada",3,"8–10",3],["Prensa",3,"10–12",2],["Hip thrust en máquina",3,"8–12",2],["Curl femoral sentado",3,"10–15","1–2"],["Extensión de cuádriceps",2,"12–15","1–2"],["Gemelos",3,"12–15","1–2"]]},
+ {id:"torsoB",short:"Torso B",label:"Jueves",title:"Torso B",focus:"Hipertrofia · Más volumen para pecho, espalda y brazos",ex:[
+  ["Press inclinado con barra",3,"8–10",2],["Jalón al pecho",3,"8–12",2],["Peck deck",2,"12–15","1–2"],["Remo en polea",3,"10–12",2],["Elevaciones laterales",3,"15–20",1],["Pájaros en máquina",2,"15–20","1–2"],["Curl inclinado con mancuernas",3,"10–12","1–2"],["Curl martillo",2,"10–12","1–2"],["Extensión de tríceps sobre cabeza",3,"10–12","1–2"],["Extensión unilateral en polea",2,"12–15","1–2"]]},
+ {id:"full",short:"Full body",label:"Sábado",title:"Full body",focus:"Complementario · Segundo estímulo de piernas y tercero de brazos",ex:[
+  ["Prensa unilateral",2,"10–12 c/pierna",2],["Curl femoral",2,"12–15",2],["Press de pecho en máquina",2,"10–12",2],["Remo en máquina con apoyo",2,"10–12",2],["Elevaciones laterales",2,"15–20","1–2"],["Curl en polea",2,"12–15","1–2"],["Extensión de tríceps con cuerda",2,"12–15","1–2"]]}
+];
+// rir: ajuste sobre el RIR base · reps: lo/mid/hi del rango · step: % de carga vs. semana anterior · sets: cambio de series
+const weeks=[
+ {n:"Adaptación",t:"Buscá tus cargas de trabajo y dejá margen.",rir:1,reps:"lo",step:0,sets:0},
+ {n:"Acumulación",t:"Misma carga, sumá repeticiones.",rir:0,reps:"mid",step:0,sets:0},
+ {n:"Acumulación",t:"Misma carga, llegá al techo del rango.",rir:0,reps:"hi",step:0,sets:0},
+ {n:"Progresión",t:"Subí la carga ~5% y volvé al piso del rango.",rir:0,reps:"lo",step:5,sets:0},
+ {n:"Progresión",t:"Misma carga, sumá repeticiones.",rir:0,reps:"mid",step:0,sets:0},
+ {n:"Progresión",t:"Misma carga, llegá al techo del rango.",rir:0,reps:"hi",step:0,sets:0},
+ {n:"Intensificación",t:"Subí ~2,5% la carga y acercate más al fallo.",rir:-1,reps:"lo",step:2.5,sets:0},
+ {n:"Descarga",t:"Bajá ~15% la carga y una serie menos para recuperar.",rir:2,reps:"lo",step:-15,sets:-1}
+];
+const KEY1="miRutina4Dias_v1",KEY2="miRutina4Dias_v2";
+let db=null;
+try{db=JSON.parse(localStorage.getItem(KEY2)||"null")}catch(e){}
+if(!db){db={cur:0,w:{}};try{const old=JSON.parse(localStorage.getItem(KEY1)||"null");if(old)db.w[0]=old}catch(e){}}
+db.w??={};
+let wk=Math.min(Math.max(db.cur||0,0),7),active=0;
+const $=id=>document.getElementById(id);
+const save=()=>{db.cur=wk;try{localStorage.setItem(KEY2,JSON.stringify(db))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>parseFloat(String(v??"").replace(",","."));
+const getW=(w,d,e)=>db.w[w]?.[d]?.[e]?.weights||[];
+const entry=(w,d,e)=>{db.w[w]??={};db.w[w][d]??={};return db.w[w][d][e]??={weights:[],note:""}};
+const setsFor=(ex,w)=>Math.max(2,ex[1]+weeks[w].sets);
+
+function repsFor(str,mode){
+ const m=String(str).match(/^(\d+)[–-](\d+)(.*)$/);
+ if(!m)return{t:str,r:""};
+ const lo=+m[1],hi=+m[2],v=mode==="lo"?lo:mode==="hi"?hi:Math.round((lo+hi)/2);
+ return{t:v+m[3],r:`${lo}–${hi}`};
+}
+function rirFor(base,shift){
+ let [lo,hi]=String(base).split(/[–-]/).map(Number);hi??=lo;
+ if(shift<0){lo=Math.max(lo+shift,1);hi=Math.max(hi+shift,lo)}
+ else{lo=Math.min(lo+shift,4);hi=Math.min(hi+shift,4)}
+ return lo===hi?String(lo):`${lo}–${hi}`;
+}
+function suggest(w,d,e,s){
+ if(w===0)return null;
+ const prev=getW(w-1,d,e);let b=num(prev[s]);
+ if(isNaN(b))for(let i=prev.length-1;i>=0;i--){const n=num(prev[i]);if(!isNaN(n)){b=n;break}}
+ if(isNaN(b))return null;
+ return Math.round(b*(1+weeks[w].step/100)*2)/2;
+}
+function dayStats(w,day){
+ let total=0,done=0;
+ day.ex.forEach((ex,ei)=>{const n=setsFor(ex,w);total+=n;for(let s=0;s<n;s++)if(getW(w,day.id,ei)[s])done++});
+ return{total,done};
+}
+const weekDone=w=>days.every(d=>{const s=dayStats(w,d);return s.done===s.total});
+
+function renderWeeks(){
+ $("weeks").innerHTML=weeks.map((_,i)=>`<button class="wk ${i===wk?"active":""} ${weekDone(i)?"done":""}" data-w="${i}" aria-label="Semana ${i+1}">${i+1}</button>`).join("");
+ $("weeks").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{wk=+b.dataset.w;save();render()}));
+ $("info").innerHTML=`<h3>Semana ${wk+1}<span>${weeks[wk].n}</span></h3><p>${weeks[wk].t}</p>`;
+}
+function render(){
+ renderWeeks();
+ $("tabs").innerHTML=days.map((d,i)=>`<button class="tab ${i===active?"active":""}" data-day="${i}"><small>${d.label}</small><b>${d.short}</b></button>`).join("");
+ $("tabs").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{active=+b.dataset.day;render()}));
+ const day=days[active],W=weeks[wk],st=dayStats(wk,day);
+ let canFill=false;
+ let out=`<div class="day-head"><div><h2>${day.title}</h2><p>${day.focus}</p></div><div class="progress"><strong>${st.done}/${st.total}</strong><br>series</div></div>`;
+ let body=day.ex.map((ex,ei)=>{
+   const n=setsFor(ex,wk),data=db.w[wk]?.[day.id]?.[ei]||{weights:[],note:""},reps=repsFor(ex[2],W.reps),rir=rirFor(ex[3],W.rir);
+   let fields="";
+   for(let s=0;s<n;s++){
+     const val=data.weights?.[s]??"",sg=suggest(wk,day.id,ei,s);
+     if(!val&&sg!=null)canFill=true;
+     fields+=`<div class="set"><label for="${day.id}-${ei}-${s}">Serie ${s+1}</label><input class="${val?"filled":""}" id="${day.id}-${ei}-${s}" inputmode="decimal" type="text" placeholder="${sg!=null?sg:"kg"}" value="${esc(val)}" data-ex="${ei}" data-set="${s}" aria-label="${esc(ex[0])}, serie ${s+1}, peso en kg"></div>`;
+   }
+   return `<article class="exercise"><div class="ex-name">${ex[0]}</div>
+    <div class="meta"><span class="tag">${n} series</span><span class="tag">${reps.t} reps${reps.r?` <em>(${reps.r})</em>`:""}</span><span class="tag">RIR ${rir}</span></div>
+    <div class="sets">${fields}</div>
+    <textarea class="notes" rows="1" placeholder="Notas" aria-label="Notas de ${esc(ex[0])}" data-note="${ei}">${esc(data.note||"")}</textarea></article>`;
+ }).join("");
+ if(canFill)out+=`<button class="secondary" id="fillBtn">Usar cargas sugeridas</button>`;
+ out+=body;
+ if(wk<7)out+=`<button class="primary" id="nextBtn">Pasar a la semana ${wk+2}</button>`;
+ $("content").innerHTML=out;
+ $("content").querySelectorAll("input[data-ex]").forEach(input=>input.addEventListener("input",()=>{
+   const e=entry(wk,day.id,+input.dataset.ex);
+   e.weights[+input.dataset.set]=input.value.trim();
+   input.classList.toggle("filled",!!input.value.trim());
+   save();updateProgress(day);renderWeeks();
+ }));
+ $("content").querySelectorAll("textarea[data-note]").forEach(a=>a.addEventListener("input",()=>{entry(wk,day.id,+a.dataset.note).note=a.value;save()}));
+ const fb=$("fillBtn");
+ if(fb)fb.addEventListener("click",()=>{
+   day.ex.forEach((ex,ei)=>{for(let s=0;s<setsFor(ex,wk);s++){
+     const sg=suggest(wk,day.id,ei,s);
+     if(sg!=null&&!getW(wk,day.id,ei)[s])entry(wk,day.id,ei).weights[s]=String(sg);
+   }});
+   save();render();
+ });
+ const nb=$("nextBtn");
+ if(nb)nb.addEventListener("click",()=>{wk++;save();render();window.scrollTo({top:0,behavior:"smooth"})});
+}
+function updateProgress(day){
+ const st=dayStats(wk,day),p=document.querySelector(".progress");
+ if(p)p.innerHTML=`<strong>${st.done}/${st.total}</strong><br>series`;
+}
+render();
+</script>
+</body>
+</html>
